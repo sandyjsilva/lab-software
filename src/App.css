@@ -1,32 +1,280 @@
-/* Estilos básicos para a estrutura do app */
+/* Estilos da interface NOC Health */
 
 .app-container {
   min-height: 100vh;
+  padding: 16px 16px 88px;
+  background: #eef3fb;
+  color: #0f172a;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.home-screen {
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.home-screen.dark-mode {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.home-header {
   display: flex;
-  justify-content: center;
   align-items: center;
-  padding: 24px;
-  background: #f6f7fb;
-  color: #1f2937;
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
 }
 
-main {
-  width: min(100%, 700px);
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: #d9f99d;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+}
+
+.logo-title {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.logo-sub {
+  margin: 2px 0 0;
+  color: #475569;
+  font-size: 0.96rem;
+}
+
+.dark-toggle {
+  border: none;
+  background: #fff;
+  color: #0f172a;
+  border-radius: 14px;
+  width: 48px;
+  height: 48px;
+  font-size: 1.2rem;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+}
+
+.home-screen.dark-mode .dark-toggle {
+  background: #1f2937;
+  color: #f8fafc;
+}
+
+.card {
+  border-radius: 28px;
   background: #ffffff;
-  border-radius: 24px;
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
-  padding: 32px;
+  padding: 24px;
+  margin-bottom: 18px;
 }
 
-h1 {
-  margin-top: 0;
-  font-size: 2rem;
-  color: #111827;
+.home-screen.dark-mode .card {
+  background: #1f2937;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
-p {
-  margin: 16px 0 0;
-  line-height: 1.75;
-  color: #4b5563;
+.welcome-card {
+  padding: 28px 24px;
+}
+
+.welcome-greeting {
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #6366f1;
+  font-weight: 700;
+}
+
+.welcome-name {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+.welcome-date {
+  margin: 10px 0 0;
+  color: #64748b;
+}
+
+.status-card h3 {
+  margin: 0 0 18px;
+  font-size: 1.1rem;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 22px;
+  background: #f8fafc;
+}
+
+.home-screen.dark-mode .status-item {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.status-icon {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: #eef2ff;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.status-label {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.status-val {
+  margin: 4px 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.tudo-certo {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 0.95rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 90px;
+}
+
+.shortcut-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+
+.shortcut-card span {
+  display: block;
+  font-size: 1.5rem;
+}
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+
+.home-screen.dark-mode .bottom-nav {
+  background: #111827;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+.nav-btn {
+  flex: 1;
+  background: #f8fafc;
+  border: none;
+  border-radius: 18px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #334155;
+  font-size: 0.82rem;
+}
+
+.nav-btn.active {
+  background: #6366f1;
+  color: #fff;
+}
+
+.nav-btn span {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.emergency-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 74px;
+  z-index: 10;
+  background: #ef4444;
+  color: #ffffff;
+  border: none;
+  border-radius: 18px;
+  width: 64px;
+  height: 64px;
+  font-size: 1.3rem;
+  box-shadow: 0 20px 40px rgba(239, 68, 68, 0.24);
+}
+
+@media (max-width: 768px) {
+  .status-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shortcuts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .home-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bottom-nav {
+    padding: 12px 10px;
+  }
+
+  .nav-btn {
+    padding: 10px 6px;
+  }
 }
